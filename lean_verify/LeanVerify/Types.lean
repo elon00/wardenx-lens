@@ -1,12 +1,9 @@
+-- Grounded in wardenx-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def wardenx_lensUnitCostWei : Nat := 100000
+def wardenx_lensMaxCap : Nat := 10000
+def wardenx_lensDecimals : Nat := 18
+inductive WardenxLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
